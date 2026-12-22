@@ -7,7 +7,7 @@ Places a public IP address on one of your ClusterHawk models and reports which c
 For each IP observable the analyzer:
 
 1. Submits a prediction job for the address (`POST /api/v1/public/predict`).
-2. Polls the job status (`GET /api/v1/public/jobs/{job_id}/status`) until the job completes or ends in another final status (`failed`, `cancelled`, `insufficient_data`, `model_unusable`). `pending`, `enriching`, `ready_for_gpu` and `running` mean the job is still on its way.
+2. Polls the job status (`GET /api/v1/public/jobs/{job_id}/status`) until the job completes or ends without results.
 3. Reads the results (`GET /api/v1/public/jobs/{job_id}/results`) and reports the row for the address.
 
 A request answered 429 or 503 is sent again after the time in `Retry-After`, up to five attempts. A status or results request that fails on the network is sent again too; a submit that fails on the network is not, so run the analyzer again. Any other error ends the analysis with the API's own message, and its request id when there is one: quote it to support.
@@ -44,7 +44,7 @@ Read the kind first, then the cluster and the confidence. The confidence is the 
 | `confident_match`                                | Confident                                  | The cluster and its probability                                           |
 | `ambiguous_diffuse`                              | Ambiguous (diffuse)                        | The leading cluster and its probability; review the candidates            |
 | `ambiguous_split`                                | Ambiguous (split)                          | The leading cluster and its probability; review the candidates            |
-| `out_of_distribution`                            | Scores spread, or Like unclustered hosts   | The model's best cluster and its probability; may be Fits no cluster (-1) |
+| `out_of_distribution`                            | Scores spread, or Like hosts that fit no cluster | The model's best cluster and its probability; may be Fits no cluster (-1) |
 | `out_of_distribution` with no cluster            | Not placed                                 | None: a Deep model could not place the host (`not_placed`)                |
 | `model_uninformative`                            | No cluster favoured                        | The model's best cluster and its probability                              |
 | `no_input_features`                              | No readable input                          | None                                                                      |
@@ -54,7 +54,7 @@ Read the kind first, then the cluster and the confidence. The confidence is the 
 
 Cluster `-1` reads "Fits no cluster", `-2` "Honeypot" and `-3` "Never analyzed". A cluster you named in ClusterHawk is shown by its name with its id.
 
-The long report also shows, when the row carries them: the candidate clusters, the gap to the next cluster, the effective number of candidates, the labels of the cluster's training hosts, the labels this host matched, notes for the row's degraded reasons and for the model's marks, the description of the cluster for a prebuilt model, services read as another port, the signals that pulled toward and away from each candidate, and on an Advanced model the values shared with the cluster beside this host's own. The full row, as the API serves it, is in the report under `prediction`.
+The long report also shows, when the row carries them: the candidate clusters, the gap to the next cluster, the effective number of candidates, the labels of the cluster's training hosts, the labels this host matched, notes for the row's degraded reasons and caveats and for an outdated model, the description of the cluster for a prebuilt model, services read as another port, the signals that pulled toward and away from each candidate, and on an Advanced model the values shared with the cluster beside this host's own. The full row, as the API serves it, is in the report under `prediction`.
 
 ## Taxonomies
 
