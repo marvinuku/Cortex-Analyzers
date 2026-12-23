@@ -68,7 +68,7 @@
             </dd>
             <dt ng-if="content.prediction.cluster_labels.length">Cluster labels</dt>
             <dd ng-if="content.prediction.cluster_labels.length">
-                <span class="label label-default" ng-repeat="l in content.prediction.cluster_labels track by $index" style="margin-right:4px">{{l}}</span>
+                <span class="label label-default" ng-repeat="l in content.prediction.cluster_labels track by $index" style="margin-right:4px">{{l.name || l}} <span ng-if="l.hosts != null">({{l.hosts}} {{l.hosts == 1 ? 'host' : 'hosts'}})</span></span>
                 <p class="text-muted">What the training hosts of this cluster matched, not what this host matches.</p>
             </dd>
             <dt ng-if="content.prediction.host_labels.length">Host labels</dt>
@@ -90,7 +90,7 @@
             <p class="wrap" ng-if="content.prediction.explanation.caveats.indexOf('shares_no_values') >= 0">On the ports where its cluster&#39;s hosts show them, this host shows none of the values they share. The same values on another port may not be counted, so check the host&#39;s other services before relying on this match.</p>
             <p class="wrap" ng-if="content.prediction.explanation.caveats.indexOf('near_tie') >= 0">Near tie between the top two clusters.</p>
             <p class="wrap" ng-repeat="c in content.prediction.explanation.caveats track by $index" ng-if="c.indexOf('oov_values_') == 0">{{c.slice(11)}} value{{c.slice(11) == 1 ? '' : 's'}} the model was not trained on.</p>
-            <p class="wrap" ng-if="content.prediction.explanation.caveats.indexOf('redundant_evidence') >= 0">Multiple independent signals place this host here; no single field drives the match alone.</p>
+            <p class="wrap" ng-if="content.prediction.explanation.caveats.indexOf('redundant_evidence') >= 0">Multiple independent signals place this host here; no single signal drives the match alone.</p>
             <p class="wrap" ng-if="content.prediction.explanation.caveats.indexOf('explanation_approximate') >= 0">Approximate explanation, not an exact account.</p>
             <p class="wrap" ng-if="content.prediction.explanation.caveats.indexOf('top_candidate_only') >= 0">Only the winning cluster is explained in a submission this large.</p>
             <p class="wrap" ng-if="content.model_marks.feature_rules_stale">Trained before a feature update: the way host data is read into features has changed since this model was trained. Train the model again to apply the current version.</p>

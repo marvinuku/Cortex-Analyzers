@@ -54,7 +54,7 @@ Read the kind first, then the cluster and the confidence. The confidence is the 
 
 Cluster `-1` reads "Fits no cluster", `-2` "Honeypot" and `-3` "Never analyzed". A cluster you named in ClusterHawk is shown by its name with its id.
 
-The long report also shows, when the row carries them: the candidate clusters, the gap to the next cluster, the effective number of candidates, the labels of the cluster's training hosts, the labels this host matched, notes for the row's degraded reasons and caveats and for an outdated model, the description of the cluster for a prebuilt model, services read as another port, the signals that pulled toward and away from each candidate, and on an Advanced model the values shared with the cluster beside this host's own. The full row, as the API serves it, is in the report under `prediction`.
+The long report also shows, when the row carries them: the candidate clusters, the gap to the next cluster, the effective number of candidates, the labels of the cluster's training hosts with how many of them matched each, the labels this host matched, notes for the row's degraded reasons and caveats and for an outdated model, the description of the cluster for a prebuilt model, services read as another port, the signals that pulled toward and away from each candidate, and on an Advanced model the values shared with the cluster beside this host's own. The full row, as the API serves it, is in the report under `prediction`.
 
 ## Taxonomies
 
