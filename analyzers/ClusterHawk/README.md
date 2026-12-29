@@ -42,8 +42,8 @@ Read the kind first, then the cluster and the confidence. The confidence is the 
 | Kind (`kind`)                                    | Shown as                                   | Cluster and confidence                                                    |
 | ------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------- |
 | `confident_match`                                | Confident                                  | The cluster and its probability                                           |
-| `ambiguous_diffuse`                              | Ambiguous (diffuse)                        | The leading cluster and its probability; review the candidates            |
-| `ambiguous_split`                                | Ambiguous (split)                          | The leading cluster and its probability; review the candidates            |
+| `ambiguous_diffuse`                              | Placed, lower confidence                   | The leading cluster and its probability; review the candidates            |
+| `ambiguous_split`                                | Close between clusters                     | The leading cluster and its probability; review the candidates            |
 | `out_of_distribution`                            | Scores spread, or Like hosts that fit no cluster | The model's best cluster and its probability; may be Fits no cluster (-1) |
 | `out_of_distribution` with no cluster            | Not placed                                 | None: a Deep model could not place the host (`not_placed`)                |
 | `model_uninformative`                            | No cluster favoured                        | The model's best cluster and its probability                              |
@@ -51,6 +51,8 @@ Read the kind first, then the cluster and the confidence. The confidence is the 
 | `no_covered_features`                            | Not covered by this model                  | None                                                                      |
 | `not_enriched`                                   | Not enriched                               | Never analyzed (-3), no confidence                                        |
 | `kept_out`                                       | Honeypot                                   | Honeypot (-2), no confidence                                              |
+
+Any other kind is shown by its API value, with spaces for underscores. The "Shown as" names are display text and can change; in a workflow, match on `prediction.kind`.
 
 Cluster `-1` reads "Fits no cluster", `-2` "Honeypot" and `-3` "Never analyzed". A cluster you named in ClusterHawk is shown by its name with its id.
 

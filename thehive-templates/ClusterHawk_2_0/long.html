@@ -7,17 +7,17 @@
             <dt>Kind</dt>
             <dd>
                 <div ng-switch="content.kind_case">
-                    <span class="label label-info" ng-switch-default>{{content.prediction.kind || 'Not recorded'}}</span>
+                    <span class="label label-info" ng-switch-default>{{(content.prediction.kind || 'Not recorded').split('_').join(' ')}}</span>
                     <div ng-switch-when="confident_match">
                         <span class="label label-info">Confident</span>
                         <p class="wrap">Matches what the model learned for this cluster; no other cluster comes close. A match on scan data, not proof of the same operator. Check the matched signals.</p>
                     </div>
                     <div ng-switch-when="ambiguous_diffuse">
-                        <span class="label label-info">Ambiguous (diffuse)</span>
-                        <p class="wrap">The score was spread across several clusters, with no single clear one. This cluster received the largest share; review the candidate set.</p>
+                        <span class="label label-info">Placed, lower confidence</span>
+                        <p class="wrap">This cluster has at least twice the share of the next; the rest is spread over three or more others. Review the candidates.</p>
                     </div>
                     <div ng-switch-when="ambiguous_split">
-                        <span class="label label-info">Ambiguous (split)</span>
+                        <span class="label label-info">Close between clusters</span>
                         <p class="wrap">No cluster leads clearly: the first is not far enough ahead of the second. Look at the candidates together; the true match is likely among them.</p>
                     </div>
                     <div ng-switch-when="spread_scores">
